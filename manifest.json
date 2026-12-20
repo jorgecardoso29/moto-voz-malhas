@@ -1,0 +1,24 @@
+{
+ "v": 1,
+ "version": "2026-12-19-locais-1",
+ "source": "Geofabrik brazil-latest.osm.pbf (OpenStreetMap contributors, ODbL 1.0)",
+ "osmTimestamp": "2026-12-19T21:20:56Z",
+ "gridDeg": 0.045,
+ "classes": {
+  "4": "tertiary",
+  "5": "tertiary_link/unclassified",
+  "6": "residential",
+  "7": "living_street",
+  "8": "service"
+ },
+ "totals": {
+  "cells": 198449,
+  "packs": 762,
+  "ways": 6438855,
+  "nodes": 63373558,
+  "b64Bytes": 609984153,
+  "gzipBytes": 451545677
+ },
+ "indexPattern": "indice/{sx}_{sy}.json",
+ "packPattern": "pacotes/{file}"
+}
