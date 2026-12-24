@@ -52,3 +52,13 @@ são removidos. Excluídas vias com `access=private|no`,
 - Células não-vazias: 198449 · pacotes: 762
 - Vias (trechos nas células): 6438855 · nós (soma por célula): 63373558
 - Tamanho: 609984153 bytes em base64 · 451545677 bytes gzip
+
+## Pacote completo por estado (estado-v2c/, 2026-12-24-estado-v2-1)
+
+Complemento classes 4+5 (tertiary + tertiary_link/unclassified) dos 27
+estados, para o pacote de estado offline completo (classes 0–5 com as
+vias principais do aplicativo). Formato compacto MV2 (varint/delta),
+gzip-9 → base64, partes < 950 KB: `estado-v2c/<uf>-<n>.mv2.b64` +
+`estado-v2c/manifest.json` (SHA-256 do binário cru por parte).
+Total: 2.346.535 vias, 239 arquivos, ≈285 MB em base64. O piloto baixa
+só o estado da viagem. Fonte: mesma camada local acima (OSM/ODbL).
