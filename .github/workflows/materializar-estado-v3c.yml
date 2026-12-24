@@ -1,0 +1,48 @@
+name: Materializar estado-v3c (temporario)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  materializar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar partes da release temporaria, remontar e materializar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download estado-v3c-temp --pattern 'estado-v3c.tar.part-*' --dir .
+          partes=$(ls estado-v3c.tar.part-* | wc -l)
+          echo "partes baixadas: $partes"
+          test "$partes" -eq 4
+          cat > partes.sha256 <<'EOF'
+          0af32b1ec865fcb0854abff04cc39c9a7a6e54cffc13cc3e7ae4d820512e8182  estado-v3c.tar.part-aa
+          545b2e62911bcf800ca53a38c0a5366e0f0fcc69d59dbcc7be7d5c0ed08204f6  estado-v3c.tar.part-ab
+          1dbf08da94eaceffc2794d54a6d02535d5333be2eba7c181ad6127c31ef60c6f  estado-v3c.tar.part-ac
+          39fa5befaeca50dcd995660200d74bbffb5c5b922fab6a039d303fc7ebfb98bd  estado-v3c.tar.part-ad
+          EOF
+          sha256sum -c partes.sha256
+          cat estado-v3c.tar.part-aa estado-v3c.tar.part-ab estado-v3c.tar.part-ac estado-v3c.tar.part-ad > estado-v3c.tar
+          echo "ff31bdaacb298d20b405ec90a73030707316934f163a180a96a21c5c399d75de  estado-v3c.tar" | sha256sum -c -
+          tar -xf estado-v3c.tar
+          sha256sum -c SHA256SUMS.txt
+          total=$(ls estado-v3c/*.mv2.b64 | wc -l)
+          echo "partes estado-v3c: $total"
+          test "$total" -eq 166
+          indices=$(ls estado-v3c/*-index.json.gz.b64 | wc -l)
+          echo "indices estado-v3c: $indices"
+          test "$indices" -eq 27
+          test -f estado-v3c/manifest.json
+          grep -q '"minAppVersion":325' estado-v3c/manifest.json
+          rm -f estado-v3c.tar estado-v3c.tar.part-* partes.sha256 SHA256SUMS.txt .github/workflows/materializar-estado-v3c.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estado-v3c .github/workflows/materializar-estado-v3c.yml
+          git commit -m "Estado completo v3 classes 6-8 + indice de busca: 27 estados + manifesto (minAppVersion 325)"
+          git push
+          gh release delete estado-v3c-temp --yes --cleanup-tag || true
